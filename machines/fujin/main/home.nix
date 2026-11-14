@@ -5,6 +5,8 @@
     stateVersion = "25.11";
     username = username;
     homeDirectory = "/home/${username}";
+    # omo (OmO Native) anonymous telemetry off
+    sessionVariables.OMO_DISABLE_TELEMETRY = "1";
   };
 
   dov = {
@@ -115,11 +117,10 @@
 
     # development
     jetbrains.idea
-    jetbrains.webstorm
+    #jetbrains.webstorm
     #jetbrains.pycharm-community-src
     direnv
     devenv
-    semgrep
     devpod
     tmux
     #bottles
@@ -159,7 +160,10 @@
     #mpd
     #mpv
     #mpc-cli
-  ] ++ [ inputs.thefuck.packages.${pkgs.stdenv.hostPlatform.system}.default ];
+  ] ++ [
+    inputs.thefuck.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.omo-ai
+  ];
 
   # Stylix theming is driven by `dov.dynamic-theme` (hm-modules/theme),
   # which sets `enable`, `base16Scheme` and `polarity` + specialisations.

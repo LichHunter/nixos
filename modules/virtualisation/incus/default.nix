@@ -42,7 +42,10 @@ in
             name = "incusbr0";
             type = "bridge";
             config = {
-              "ipv4.address" = "auto";
+              # pinned: with "auto" a recreated bridge gets a random subnet and
+              # instance static IPs (musicfs 10.185.226.145) fall outside it,
+              # which fails incus-preseed on every switch
+              "ipv4.address" = "10.185.226.1/24";
               "ipv4.nat" = "true";
             };
           }

@@ -10,7 +10,7 @@
   ];
 
   nixpkgs.overlays = [
-    (import ./overlays/zulu22.nix)
+    (import ./overlays/gcc-arm-embedded.nix)
   ];
 
   security.pki.certificateFiles = [
@@ -46,7 +46,12 @@
   programs = {
     fuse.userAllowOther = true;
 
-    nix-ld.dev.enable = true;
+    nix-ld = {
+      dev.enable = true;
+      # Strata's released engine/Terminal are prebuilt ELFs: under the nix-ld
+      # shim they need libstdc++ (the engine links it) and zlib.
+      libraries = with pkgs; [ stdenv.cc.cc zlib ];
+    };
 
     nm-applet.enable = true;
 
@@ -55,6 +60,10 @@
       enableSSHSupport = true;
     };
   };
+
+  # Deduplicate identical memory pages (KSM) — pays off with same-base
+  # VMs/containers from the Incus/Docker setup.
+  hardware.ksm.enable = true;
 
   boot.loader.grub = {
     minegrub-theme = {

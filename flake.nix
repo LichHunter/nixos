@@ -74,12 +74,20 @@
 
     thefuck.url = "github:LichHunter/thefuck";
 
-    backlog.url = "git+https://gitea.susano-homelab.duckdns.org/fujin/backlog.git";
+    backlog.url = "github:LichHunter/backlog";
+
+    llm-agents.url = "github:numtide/llm-agents.nix";
 
     noctalia = {
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "unstable";
     };
+  };
+
+  # omo-ai comes prebuilt from the numtide cache
+  nixConfig = {
+    extra-substituters = [ "https://cache.numtide.com" ];
+    extra-trusted-public-keys = [ "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=" ];
   };
 
   outputs = {
