@@ -1,4 +1,4 @@
-{ inputs, config, lib, pkgs, username, extraHomeModules, ... }:
+{ inputs, config, lib, pkgs, pkgs-stable, username, extraHomeModules, ... }:
 
 {
   imports = [
@@ -140,6 +140,16 @@
     gaming.enable = true;
 
     yubikey.enable = true;
+
+    # Qwen3-14B abliterated: uncensored, native tool calling. iq4_xs (8.2 GB)
+    # keeps most layers on the 8 GB GPU; models are pulled manually:
+    #   ollama pull richardyoung/qwen3-14b-abliterated:iq4_xs
+    # ollama pinned to stable: unstable's CUDA stack isn't on the cache and
+    # would rebuild locally; nixos-25.05's ollama-cuda substitutes.
+    ollama = {
+      enable = true;
+      package = pkgs-stable.ollama-cuda;
+    };
   };
 
   ###

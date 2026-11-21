@@ -17,5 +17,6 @@
     ./gaming
     ./yubikey
     ./scripts
+    ./ollama
   ];
 }

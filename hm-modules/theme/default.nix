@@ -166,22 +166,20 @@ in {
           }) cfg.themes;
         in generated // {
           "gruvbox-dark" = "doom-gruvbox";
+          "gruvbox-light" = "doom-gruvbox-light";
           "solarized-dark" = "doom-solarized-dark";
           "solarized-light" = "doom-solarized-light";
           "tokyo-night-dark" = "doom-tokyo-night";
-          "nord-dark" = "doom-nordic";
+          "nord-dark" = "doom-nord";
+          "nord-light" = "doom-nord-light";
           "material-dark" = "doom-material";
-          "rose-pine-dark" = "doom-rose-pine";
-          "catppuccin-dark" = "doom-catppuccin-mocha";
-          "catppuccin-light" = "doom-catppuccin-latte";
         };
       description = ''
         Mapping from variant name (e.g. "gruvbox-dark") to the Doom
         Emacs theme symbol. Defaults are auto-generated from the
         configured themes (dark → doom-one, light → doom-one-light)
-        with overrides for schemes that have a dedicated doom-theme.
-        Only themes installed in Doom will load; others are silently
-        skipped.
+        with overrides for schemes that have a dedicated doom-theme
+        installed in Doom.
       '';
     };
 

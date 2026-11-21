@@ -92,7 +92,7 @@ if [ -n "$doomThemes" ]; then
 fi
 if [ -n "$doom_theme" ]; then
   if command -v emacsclient >/dev/null 2>&1 \
-     && emacsclient --eval "(progn (mapc (function disable-theme) custom-enabled-themes) (load-theme (quote ${doom_theme}) t))" >/dev/null 2>&1; then
+     && emacsclient --eval "(progn (load-theme (quote ${doom_theme}) t) (mapc (function disable-theme) (remove (quote ${doom_theme}) custom-enabled-themes)))" >/dev/null 2>&1; then
     log_info "doom: ${doom_theme}"
   else
     log_warn "doom theme not applied (daemon not running or '${doom_theme}' not installed)"

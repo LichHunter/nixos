@@ -34,18 +34,20 @@
     ###
     # Applications and other
     ###
-    copyparty.url = "github:9001/copyparty";
+    # copyparty pins `nixpkgs/nixos-26.05`, an indirect ref that only
+    # resolves through the global flake registry, which is disabled here.
+    # Their nixpkgs input is unused by the NixOS module, so follow ours.
+    copyparty = {
+      url = "github:9001/copyparty";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     vscode-server.url = "github:nix-community/nixos-vscode-server";
 
     emacs-overlay.url = "github:nix-community/emacs-overlay/master";
 
     stylix = {
-      # TODO: revert to github:nix-community/stylix once
-      # https://github.com/nix-community/stylix/pull/2501 is merged;
-      # stylix master still sets `programs.rofi.font`, which
-      # home-manager renamed to `programs.rofi.settings.font`.
-      url = "github:Azd325/stylix/rofi-settings-font";
+      url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "unstable";
     };
 
@@ -115,7 +117,7 @@
     };
 
     mkComputer = configurationNix: extraModules: username: inputs.nixpkgs.lib.nixosSystem {
-      specialArgs = { inherit inputs nixos-hardware extraHomeModules username; };
+      specialArgs = { inherit inputs nixos-hardware extraHomeModules username; pkgs-stable = pkgs; };
 
       modules = [
         disko.nixosModules.disko
@@ -126,7 +128,7 @@
     };
 
     mkUnstableComputer = configurationNix: extraModules: username: inputs.unstable.lib.nixosSystem {
-      specialArgs = { inherit inputs nixos-hardware extraHomeModules username; };
+      specialArgs = { inherit inputs nixos-hardware extraHomeModules username; pkgs-stable = pkgs; };
 
       modules = [
         disko.nixosModules.disko
