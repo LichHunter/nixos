@@ -141,7 +141,7 @@
     kdePackages.ark
     keepassxc
     #virt-manager
-    #vial #keyboard configurator
+    vial #keyboard configurator
     #qmk
     google-chrome
     unzip

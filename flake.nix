@@ -296,13 +296,13 @@
 
         format = "iso";
       };
+
     };
 
     devShells = {
       "x86_64-linux" = {
         default = upkgs.mkShell {
           buildInputs = with upkgs; [
-            opencode
           ];
 
           shellHook = ''

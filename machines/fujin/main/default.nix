@@ -33,6 +33,8 @@
       vial
       via
       qmk
+
+      ladybird
     ];
 
     shell = lib.mkForce pkgs.nushell;
