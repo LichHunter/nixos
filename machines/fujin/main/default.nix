@@ -11,6 +11,8 @@
 
   nixpkgs.overlays = [
     (import ./overlays/gcc-arm-embedded.nix)
+    (import ./overlays/mtkclient.nix)
+    (import ./overlays/ladybird.nix)
   ];
 
   security.pki.certificateFiles = [
@@ -102,8 +104,10 @@
 
   services.tailscale.enable = true;
 
-  services.personal-backlog = {
+  services.backlog = {
     enable = true;
+    webUi.enable = true;
+    mcp.enable = true;
     port = 48080;
     user = "${username}";
     group = "users";
@@ -172,6 +176,13 @@
     users."${username}" = { imports = [ ./home.nix ] ++ extraHomeModules; };
   };
 
+  # Home Manager's boot-time activation runs `dconf load` inside a throwaway
+  # dbus-run-session. GIO would D-Bus-activate gvfsd there, and with no
+  # XDG_RUNTIME_DIR it mounts gvfsd-fuse at ~/.gvfs; the bus then closes,
+  # gvfsd-fuse segfaults and leaves a dead FUSE mount that breaks Thunar
+  # ("Transport endpoint is not connected"). Keep GIO local-only there.
+  systemd.services."home-manager-${username}".environment.GIO_USE_VFS = "local";
+
   fonts.packages = with pkgs;
     [
       noto-fonts
@@ -188,8 +199,14 @@
       emacs.pkgs.all-the-icons
       font-awesome_5
       source-code-pro
-    ] ++ builtins.filter lib.attrsets.isDerivation
-    (builtins.attrValues pkgs.nerd-fonts);
+    ]
+    # Skip rename aliases (e.g. monaspace -> monaspice): they point at another
+    # font and warn when any attr but name/type/meta is read. A real font's
+    # name is "nerd-fonts-<attr>-<version>".
+    ++ lib.attrValues (lib.filterAttrs (attr: font:
+      lib.isDerivation font
+      && (builtins.parseDrvName font.name).name == "nerd-fonts-${attr}")
+      pkgs.nerd-fonts);
 
   # DO NOT CHANGE AT ANY POINT!
   system.stateVersion = "25.11";

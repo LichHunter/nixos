@@ -9,6 +9,16 @@
     sessionVariables.OMO_DISABLE_TELEMETRY = "1";
   };
 
+  # devenv's nushell auto-activation hook, generated from the installed devenv
+  # so it never goes stale. nixpkgs' devenv doesn't ship it in a vendor
+  # autoload dir, and a hand-saved copy from an older devenv called `exit`
+  # inside a PWD hook, which nushell 0.117 rejects ("Exit doesn't catch
+  # internally") when cd-ing out of a devenv project.
+  xdg.configFile."nushell/autoload/devenv-hook.nu".source =
+    pkgs.runCommand "devenv-hook.nu" { } ''
+      HOME=$TMPDIR ${pkgs.devenv}/bin/devenv hook nu > $out
+    '';
+
   dov = {
     shell = {
       zsh = {
@@ -116,7 +126,7 @@
     discord
 
     # development
-    jetbrains.idea
+    intellij-idea
     #jetbrains.webstorm
     #jetbrains.pycharm-community-src
     direnv

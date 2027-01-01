@@ -76,7 +76,7 @@
 
     thefuck.url = "github:LichHunter/thefuck";
 
-    backlog.url = "github:LichHunter/backlog";
+    backlog-app.url = "github:LichHunter/backlog-app";
 
     llm-agents.url = "github:numtide/llm-agents.nix";
 
@@ -220,7 +220,7 @@
           inputs.vscode-server.nixosModules.default
           inputs.nix-ld.nixosModules.nix-ld
           inputs.minegrub-theme.nixosModules.default
-          inputs.backlog.nixosModules.default
+          inputs.backlog-app.nixosModules.default
 
           ./modules
         ] # Extra modules
